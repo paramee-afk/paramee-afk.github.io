@@ -85,14 +85,78 @@ nav button.l.on{color:#fff;font-weight:700}
 .cl a:hover{border-color:var(--blue)}
 .cl small{display:block;color:var(--muted);font-size:11px}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}aside{position:static}.hero,.grid,.facts,.cl{grid-template-columns:1fr}h1{font-size:38px}nav{flex-wrap:wrap;gap:14px;padding:16px}section{padding:22px}}
+
+/* ===== HIGH-TECH LAYER ===== */
+:root{--cy:#22e6ff;--vi:#7c5cff}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body:after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 3px,#0006 3px 4px);opacity:.18;mix-blend-mode:multiply}
+.box{position:relative;border-color:#1d5aa8;animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 1px #0a1e44,0 0 60px #22e6ff40,inset 0 0 40px #0e3a8a22}}
+.box:before{content:"";position:absolute;inset:-1px;border-radius:20px;padding:1px;pointer-events:none;
+background:conic-gradient(from var(--a,0deg),#0000 0 70%,var(--cy) 85%,#0000 100%);
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.logo .sl{text-shadow:0 0 12px var(--blue);animation:flick 4s infinite}
+@keyframes flick{0%,92%,100%{opacity:1}94%{opacity:.3}96%{opacity:1}98%{opacity:.5}}
+/* photo: HUD frame + scan line */
+.pf{position:relative;margin:18px 0 20px;perspective:700px}
+.pf .photo{margin:0;transition:transform .15s ease-out;transform-style:preserve-3d}
+.pf:before,.pf:after{content:"";position:absolute;width:22px;height:22px;z-index:3;pointer-events:none;border:2px solid var(--cy);filter:drop-shadow(0 0 4px var(--cy))}
+.pf:before{top:-6px;left:-6px;border-right:0;border-bottom:0;border-radius:6px 0 0 0}
+.pf:after{bottom:-6px;right:-6px;border-left:0;border-top:0;border-radius:0 0 6px 0}
+.pf .scan{position:absolute;inset:0;border-radius:12px;overflow:hidden;pointer-events:none}
+.pf .scan:before{content:"";position:absolute;left:0;right:0;height:60px;top:-60px;background:linear-gradient(#0000,#22e6ff55,#0000);border-bottom:1px solid #22e6ffaa;animation:scan 4.5s ease-in-out infinite}
+@keyframes scan{0%{top:-60px}100%{top:100%}}
+.pf .st{position:absolute;left:10px;bottom:10px;z-index:4;font:600 9px 'JetBrains Mono';color:var(--cy);background:#020817cc;border:1px solid #22e6ff66;border-radius:4px;padding:3px 8px;letter-spacing:.1em}
+.pf .st:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#2dff8a;box-shadow:0 0 8px #2dff8a;margin-right:6px;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+/* headline + terminal line */
+h1 span{background:linear-gradient(90deg,var(--blue),var(--cy),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:grad 5s linear infinite}
+@keyframes grad{to{background-position:-200% 0}}
+.term{font:600 13px 'JetBrains Mono';color:#9fe9ff;margin:0 0 16px;padding:9px 14px;border:1px solid #17407a;border-left:3px solid var(--cy);border-radius:6px;background:#04122b;display:inline-block;min-width:290px}
+.term b{color:var(--vi);font-weight:600}.term em{font-style:normal;color:#2dff8a}
+.cur{display:inline-block;width:8px;height:14px;background:var(--cy);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+/* hero laptop */
+.hero>svg{animation:float 5s ease-in-out infinite;filter:drop-shadow(0 0 18px #22e6ff55)}
+@keyframes float{50%{transform:translateY(-10px)}}
+.hero>svg ellipse:nth-of-type(2){stroke-dasharray:14 10;animation:dash 6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-96}}
+.hero>svg text{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{fill:#b8f3ff}}
+/* spotlight cards */
+.card,.tech div,.facts div,.cl a,.chips span{position:relative;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s}
+.card:before,.tech div:before,.facts div:before,.cl a:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),#22e6ff26,transparent 70%)}
+.card:hover,.tech div:hover,.facts div:hover,.cl a:hover{border-color:var(--cy);box-shadow:0 0 18px #22e6ff30;transform:translateY(-3px)}
+.card:hover:before,.tech div:hover:before,.facts div:hover:before,.cl a:hover:before{opacity:1}
+.card:hover .ic{box-shadow:0 0 14px var(--cy);border-color:var(--cy)}
+.tech div:hover svg{animation:hop .5s}
+@keyframes hop{40%{transform:translateY(-6px) scale(1.1)}}
+.chips span:hover{border-color:var(--cy);box-shadow:0 0 12px #22e6ff55;color:#fff}
+.contact{transition:.25s}.contact:hover{background:var(--cy);color:#02101f;box-shadow:0 0 22px #22e6ff99}.contact:hover svg{stroke:#02101f}
+.social a{transition:.25s}.social a:hover{transform:translateY(-3px) rotate(-6deg)}
+nav button.l{position:relative;transition:color .2s}
+nav button.l:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--cy);box-shadow:0 0 8px var(--cy);transform:scaleX(0);transition:transform .3s}
+nav button.l.on:after,nav button.l:hover:after{transform:scaleX(1)}
+/* tab switch + skill bars */
+.pane.on{animation:in .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px);filter:blur(4px)}}
+.pane.on .bar u{transform-origin:left;animation:fill 1.3s .15s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fill{from{transform:scaleX(0)}}
+.tl .it:before{animation:blink 2.2s infinite}
+.tl{border-image:linear-gradient(var(--cy),#1d5aa8,#0000) 1}
+::selection{background:var(--cy);color:#02101f}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}#fx{display:none}}
+@media(max-width:900px){.term{min-width:0;display:block}}
 </style>
 </head>
 <body>
+<canvas id="fx"></canvas>
 <div class="wrap">
 <aside class="box">
   <div class="logo"><span class="sl">//</span><div><b>PORTFOLIO</b><small>PERSONAL WEBSITE</small></div></div>
   <!-- วางรูปของคุณชื่อ photo.jpg ไว้โฟลเดอร์เดียวกับ index.html -->
-  <img class="photo" src="photo.jpg" alt="profile">
+  <div class="pf"><img class="photo" src="photo.jpg" alt="profile"><div class="scan"></div><span class="st">ONLINE</span></div>
   <h2 data-th="ปรมี ดีพลงาม" data-en="Paramee Deepholngam"></h2>
   <p class="role" data-th="นักศึกษาสาขาเทคโนโลยีสารสนเทศ" data-en="Information Technology Student"></p>
   <div class="info"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></span><b data-th="มหาวิทยาลัยราชภัฏอุดรธานี" data-en="Udon Thani Rajabhat University"></b></div>
@@ -119,6 +183,7 @@ nav button.l.on{color:#fff;font-weight:700}
         <h1 id="h1"></h1>
         <p data-th="ผม นายปรมี ดีพลงาม นักศึกษาสาขาเทคโนโลยีสารสนเทศ คณะวิทยาศาสตร์ มหาวิทยาลัยราชภัฏอุดรธานี สนใจการพัฒนาเว็บไซต์ ซอฟต์แวร์ และเทคโนโลยีใหม่ๆ กำลังเรียนรู้และสร้างผลงานเพื่อพัฒนาทักษะอย่างต่อเนื่อง"
            data-en="I'm Paramee Deepholngam, an Information Technology student at the Faculty of Science, Udon Thani Rajabhat University. I'm interested in web and software development and new technologies, and I'm continuously learning and building projects to improve my skills."></p>
+        <div class="term"><b>const</b> role = <em id="typed"></em><i class="cur"></i></div>
       </div>
       <svg viewBox="0 0 340 240" aria-hidden="true">
         <defs><radialGradient id="g" cx="50%" cy="60%"><stop offset="0" stop-color="#2a8cff" stop-opacity=".45"/><stop offset="1" stop-color="#2a8cff" stop-opacity="0"/></radialGradient>
@@ -216,6 +281,38 @@ function setLang(l){
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.tab));scrollTo(0,0)});
 let saved='th';try{saved=localStorage.getItem('lang')||'th'}catch(e){}
 setLang(saved);
+
+/* ===== HIGH-TECH JS ===== */
+(function(){
+  // network background
+  var c=document.getElementById('fx'),x=c.getContext('2d'),W,H,P=[],m={x:-999,y:-999};
+  function rs(){W=c.width=innerWidth;H=c.height=innerHeight;P=[];var n=Math.min(90,Math.floor(W*H/18000));
+    for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35})}
+  addEventListener('resize',rs);addEventListener('mousemove',function(e){m.x=e.clientX;m.y=e.clientY});rs();
+  (function loop(){x.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){var p=P[i];p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      var dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);
+      if(d<120){p.x+=dx/d*1.2;p.y+=dy/d*1.2}
+      x.fillStyle='#22e6ffaa';x.beginPath();x.arc(p.x,p.y,1.6,0,6.3);x.fill();
+      for(var j=i+1;j<P.length;j++){var q=P[j],e=Math.hypot(p.x-q.x,p.y-q.y);
+        if(e<130){x.strokeStyle='rgba(59,157,255,'+(1-e/130)*.35+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}
+      if(d<170){x.strokeStyle='rgba(34,230,255,'+(1-d/170)*.6+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(m.x,m.y);x.stroke()}}
+    requestAnimationFrame(loop)})();
+  // typing effect
+  var words=['"Web Developer";','"IT Student";','"Problem Solver";','"Always Learning";'],wi=0,ci=0,del=false,el=document.getElementById('typed');
+  (function tick(){var w=words[wi];ci+=del?-1:1;el.textContent=w.slice(0,ci);
+    var s=del?35:80;if(!del&&ci===w.length){del=true;s=1400}else if(del&&ci===0){del=false;wi=(wi+1)%words.length;s=350}
+    setTimeout(tick,s)})();
+  // spotlight on cards
+  document.addEventListener('mousemove',function(e){var t=e.target.closest&&e.target.closest('.card,.tech div,.facts div,.cl a');
+    if(t){var r=t.getBoundingClientRect();t.style.setProperty('--mx',e.clientX-r.left+'px');t.style.setProperty('--my',e.clientY-r.top+'px')}});
+  // photo tilt
+  var pf=document.querySelector('.pf'),ph=document.querySelector('.pf .photo');
+  pf.addEventListener('mousemove',function(e){var r=pf.getBoundingClientRect(),a=(e.clientX-r.left)/r.width-.5,b=(e.clientY-r.top)/r.height-.5;
+    ph.style.transform='rotateY('+a*14+'deg) rotateX('+-b*14+'deg)'});
+  pf.addEventListener('mouseleave',function(){ph.style.transform=''});
+})();
 </script>
 </body>
 </html>
